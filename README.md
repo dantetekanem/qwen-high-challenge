@@ -25,7 +25,7 @@ Local Qwen 3.6 built a Rails-based OpsLens prototype inside `prototype/`. The im
 
 ### Screenshot evidence
 
-A screenshot was saved at `~/Documents/Screenshots/Screenshot 2026-05-26 at 7.10.26 PM.png`.
+![OpsLens dashboard running locally](assets/opslens-dashboard.png)
 
 The screenshot shows the OpsLens dashboard running locally at `http://127.0.0.1:3000` while logged in as `Admin User (admin)`. It shows the dark dashboard UI, navigation links for Dashboard, Incidents, Suppression Rules, Users, Import, and Logout, dashboard metric cards, filters, export control, and an active incidents table populated with generated incidents.
 
