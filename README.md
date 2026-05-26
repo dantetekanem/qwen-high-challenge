@@ -77,15 +77,3 @@ Before re-running the benchmark with a different agent, remove any prior content
 
 After an agent finishes, verify `prototype/TIMER.txt`, run the documented setup and test commands, then execute the scenario in `docs/evaluation_scenario.md`.
 
-## Publishing notes
-
-The repository has not been initialized yet. When ready, initialize git and publish with:
-
-```bash
-git init
-git add -A
-git commit -m "Add Qwen high challenge result"
-git remote add origin https://github.com/dantetekanem/qwen-high-challenge.git
-git branch -M main
-git push -u origin main
-```
