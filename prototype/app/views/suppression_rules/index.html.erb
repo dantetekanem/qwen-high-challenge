@@ -1,0 +1,47 @@
+<h1 class="mb-4" style="font-size: 1.5rem; font-weight: 700;">Suppression Rules</h1>
+
+<a href="/suppression_rules/new" class="btn btn-primary mb-4" <%= !admin? ? 'style="display:none;"' : '' %>>New Rule</a>
+
+<% if !admin? %>
+  <p class="text-muted">Admin access required to manage suppression rules.</p>
+<% end %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Source</th>
+      <th>Severity</th>
+      <th>Environment</th>
+      <th>Time Window</th>
+      <th>Enabled</th>
+      <% if admin? %>
+        <th>Actions</th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% @rules.each do |rule| %>
+      <tr>
+        <td><%= rule.name %></td>
+        <td><%= rule.source_match.map(&:to_s).join(', ') %></td>
+        <td><%= rule.severity_match.map(&:to_s).join(', ') %></td>
+        <td><%= rule.environment_match.map(&:to_s).join(', ') %></td>
+        <td><%= rule.starts_at %> - <%= rule.ends_at %></td>
+        <td><span class="badge badge-<%= rule.enabled ? 'enabled' : 'disabled' %>"><%= rule.enabled ? 'Enabled' : 'Disabled' %></span></td>
+        <% if admin? %>
+          <td>
+            <form action="/suppression_rules/<%= rule.id %>/toggle" method="post" style="display: inline-block;">
+              <button type="submit" class="btn btn-sm btn-primary">Toggle</button>
+            </form>
+            <a href="/suppression_rules/<%= rule.id %>/edit" class="btn btn-sm">Edit</a>
+            <form action="/suppression_rules/<%= rule.id %>" method="post" style="display: inline-block;">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

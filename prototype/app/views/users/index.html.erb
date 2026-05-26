@@ -1,0 +1,32 @@
+<% if admin? %>
+  <h1 class="mb-4" style="font-size: 1.5rem; font-weight: 700;">Users</h1>
+  <a href="/register" class="btn btn-primary mb-4">New User</a>
+  <table>
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.email %></td>
+          <td><%= user.name || '-' %></td>
+          <td><span class="badge badge-<%= user.role %>"><%= user.role %></span></td>
+          <td>
+            <form action="/users/<%= user.id %>" method="post" style="display:inline-block;">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <h1 class="mb-4" style="font-size: 1.5rem; font-weight: 700;">Users</h1>
+  <p class="text-muted">Admin access required.</p>
+<% end %>

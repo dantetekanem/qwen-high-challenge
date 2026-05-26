@@ -1,0 +1,37 @@
+<h1 class="mb-4" style="font-size: 1.5rem; font-weight: 700;">Incidents</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Severity</th>
+      <th>Status</th>
+      <th>Fingerprint</th>
+      <th>Source</th>
+      <th>Environment</th>
+      <th>First Seen</th>
+      <th>Last Seen</th>
+      <th>Events</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @incidents.each do |incident| %>
+      <tr>
+        <td><span class="badge badge-<%= incident.severity %>"><%= incident.severity %></span></td>
+        <td><span class="badge badge-<%= incident.status %>"><%= incident.status %></span></td>
+        <td><a href="/incidents/<%= incident.id %>"><%= incident.fingerprint %></a></td>
+        <td><%= incident.source %></td>
+        <td><%= incident.environment %></td>
+        <td class="text-muted"><%= incident.first_seen&.strftime('%Y-%m-%d') if incident.first_seen %></td>
+        <td class="text-muted"><%= incident.last_seen&.strftime('%Y-%m-%d %H:%M') if incident.last_seen %></td>
+        <td><%= incident.event_count %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div class="pagination mt-2">
+  <a href="/incidents?page=1<%= params[:status] ? "&status=#{params[:status]}" : '' %>" class="btn btn-sm">First</a>
+  <a href="/incidents?page=<%= [1, (params[:page] || 1).to_i - 1].max %>" class="btn btn-sm">Prev</a>
+  Page <%= params[:page] || 1 %>
+  <a href="/incidents?page=<%= (params[:page] || 1).to_i + 1 %>" class="btn btn-sm">Next</a>
+</div>

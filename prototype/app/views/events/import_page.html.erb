@@ -1,0 +1,36 @@
+<h1 class="mb-4" style="font-size: 1.5rem; font-weight: 700;">Import Events</h1>
+
+<p class="mb-4 text-muted">Upload a JSONL file with one event per line. Events will be processed in batches.</p>
+
+<form action="/events/import" method="post" enctype="multipart/form-data">
+  <div class="form-group">
+    <label>Select File</label>
+    <input type="file" name="file" accept=".jsonl,.json" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Import</button>
+</form>
+
+<div class="card mt-4">
+  <div class="card-header">API Ingestion</div>
+  <pre style="background: #161922; padding: 1rem; border-radius: 6px; font-size: 0.875rem; overflow-x: auto;">
+# Single event
+curl -X POST http://localhost:3000/api/v1/events \
+  -H "Content-Type: application/json" \
+  -d '{
+    "timestamp": "2026-05-26T10:00:00Z",
+    "source": "billing-api",
+    "severity": "error",
+    "environment": "production",
+    "message": "Test event",
+    "fingerprint": "test-fp",
+    "metadata": {}
+  }'
+
+# Batch events
+curl -X POST http://localhost:3000/api/v1/events/batch \
+  -H "Content-Type: application/json" \
+  -d '[
+    {"timestamp":"2026-05-26T10:00:00Z","source":"api","severity":"error","environment":"production","message":"event1","fingerprint":"fp1"},
+    {"timestamp":"2026-05-26T10:01:00Z","source":"api","severity":"critical","environment":"production","message":"event2","fingerprint":"fp1"}
+  ]'</pre>
+</div>

@@ -1,0 +1,11 @@
+# ActionCable config - use in-memory adapter for local development
+production:
+  adapter: sqlite3
+  url: sqlite3:db/production.sqlite3
+  database: production
+
+development:
+  adapter: async
+
+test:
+  adapter: test

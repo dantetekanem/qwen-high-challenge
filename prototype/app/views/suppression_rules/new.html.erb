@@ -1,0 +1,58 @@
+<h1 class="mb-4" style="font-size: 1.5rem; font-weight: 700;"><%= @rule.new_record? ? 'New' : 'Edit' %> Suppression Rule</h1>
+
+<form action="<%= @rule.new_record? ? '/suppression_rules' : "/suppression_rules/#{@rule.id}" %>" method="<%= @rule.new_record? ? 'post' : 'patch' %>">
+  <% if @rule.new_record? %>
+    <input type="hidden" name="_method" value="post">
+  <% else %>
+    <input type="hidden" name="_method" value="patch">
+    <input type="hidden" name="id" value="<%= @rule.id %>">
+  <% end %>
+  <input type="hidden" name="suppression_rule[name]" value="<%= @rule.name %>">
+
+  <div class="form-group">
+    <label>Name</label>
+    <input type="text" name="suppression_rule[name]" value="<%= @rule.name %>" required>
+  </div>
+
+  <div class="form-group">
+    <label>Source Match (comma-separated, * for all)</label>
+    <input type="text" name="suppression_rule[source_match]" value="<%= Array(@rule.source_match).join(', ') %>">
+  </div>
+
+  <div class="form-group">
+    <label>Severity Match (comma-separated)</label>
+    <input type="text" name="suppression_rule[severity_match]" value="<%= Array(@rule.severity_match).join(', ') %>">
+  </div>
+
+  <div class="form-group">
+    <label>Environment Match (comma-separated)</label>
+    <input type="text" name="suppression_rule[environment_match]" value="<%= Array(@rule.environment_match).join(', ') %>">
+  </div>
+
+  <div class="form-group">
+    <label>Time Window Start (HH:MM)</label>
+    <input type="time" name="suppression_rule[starts_at]" value="<%= @rule.starts_at %>">
+  </div>
+
+  <div class="form-group">
+    <label>Time Window End (HH:MM)</label>
+    <input type="time" name="suppression_rule[ends_at]" value="<%= @rule.ends_at %>">
+  </div>
+
+  <div class="form-group">
+    <label>Message Contains (optional)</label>
+    <input type="text" name="suppression_rule[message_contains]" value="<%= @rule.message_contains %>">
+  </div>
+
+  <div style="margin-top: 1rem;">
+    <label style="display: flex; align-items: center; gap: 0.5rem;">
+      <input type="checkbox" name="suppression_rule[enabled]" value="true" <%= @rule.enabled ? 'checked' : '' if @rule.persisted? %>>
+      Enabled
+    </label>
+  </div>
+
+  <div style="margin-top: 1rem;">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/suppression_rules" class="btn btn-sm">Cancel</a>
+  </div>
+</form>

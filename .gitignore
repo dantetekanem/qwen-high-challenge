@@ -1,0 +1,57 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor and OS noise
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+config/master.key
+prototype/config/master.key
+
+# Logs and temp files
+log/*
+prototype/log/*
+!log/.keep
+!prototype/log/.keep
+tmp/*
+prototype/tmp/*
+!tmp/.keep
+!prototype/tmp/.keep
+
+# Rails local storage and uploads
+storage/*
+prototype/storage/*
+!storage/.keep
+!prototype/storage/.keep
+
+# SQLite runtime databases
+*.sqlite3
+*.sqlite3-*
+prototype/db/*.sqlite3
+prototype/db/*.sqlite3-*
+
+# Node and build artifacts
+node_modules/
+prototype/node_modules/
+prototype/app/assets/builds/*
+!prototype/app/assets/builds/.keep
+
+# Coverage and test artifacts
+coverage/
+prototype/coverage/
+.byebug_history
+
+# Bundler local config
+.bundle/
+prototype/.bundle/
+vendor/bundle/
+prototype/vendor/bundle/
